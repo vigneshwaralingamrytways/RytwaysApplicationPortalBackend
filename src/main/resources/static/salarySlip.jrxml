@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="salarySlip" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="29774ebc-6bb1-488b-b9c2-c4abe214e7a1">
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="DatasetCombined" uuid="4bf27d09-dd20-4810-9cb9-7c646d4010c6">
+		<parameter name="totalEarnings" class="java.lang.String"/>
+		<parameter name="totalDeductions" class="java.lang.String"/>
+		<field name="eName" class="java.lang.String"/>
+		<field name="eValue" class="java.lang.String"/>
+		<field name="dName" class="java.lang.String"/>
+		<field name="dValue" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="employeeName" class="java.lang.String"/>
+	<parameter name="designation" class="java.lang.String"/>
+	<parameter name="payDays" class="java.lang.String"/>
+	<parameter name="leaves" class="java.lang.String"/>
+	<parameter name="employeeCode" class="java.lang.String"/>
+	<parameter name="department" class="java.lang.String"/>
+	<parameter name="daysWorked" class="java.lang.String"/>
+	<parameter name="netSalary" class="java.lang.String"/>
+	<parameter name="totalEarnings" class="java.lang.String"/>
+	<parameter name="totalDeductions" class="java.lang.String"/>
+	<parameter name="paySlipMonth" class="java.lang.String"/>
+	<parameter name="date" class="java.lang.String"/>
+	<parameter name="netTotalInwords" class="java.lang.String"/>
+	<parameter name="logoImage" class="java.lang.Object"/>
+	<parameter name="CombinedDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="80" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="180" height="80" uuid="7e83ec14-e85c-4929-a171-66418d5d26ac"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<imageExpression><![CDATA[$P{logoImage}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="180" y="0" width="375" height="80" uuid="67ad18da-0d3b-43b7-917d-ccfedb794548"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[RYTWAYS SOFTWARE TECHNOLOGIES PVT  LTD.
+No: 39/40, II FLOOR,SANNADHI STREET, 
+VILLIVAKKAM,
+CHENNAI-600 049, 
+TAMIL NADU
+PH : 044-42829441
+ E-Mail :info@rytways.com]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="30">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" uuid="0c6a024d-47f3-4345-8bdf-aaa444bd08e5"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Pay Slip for the Month Of "+$P{paySlipMonth}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="170" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="0" y="0" width="101" height="20" uuid="3420e790-773d-4ca1-a006-b5434ad7ea66"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Employee Name ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="101" y="0" width="179" height="20" uuid="6f2022bc-940b-4ec0-8e22-85108be3e6b6"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{employeeName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="280" y="0" width="130" height="20" uuid="7bfba352-d3ed-4973-82ef-3267de3a4b5c"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Employee Code]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="0" width="145" height="20" uuid="e9102a6c-248d-40c3-bb7b-76bd8ddbe080"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{employeeCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="20" width="101" height="20" uuid="0e275e3d-5929-40c7-8308-6b5ee4a8a9e0"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Designation]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="101" y="20" width="179" height="20" uuid="8122c182-d928-4d48-bfed-2bbc42bba37a"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{designation}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="280" y="20" width="130" height="20" uuid="1b225fb7-866f-4dcf-a9a8-adcf00fd8a25"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Department]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="20" width="145" height="20" uuid="7eefb9c0-cfec-4c63-94cb-13558b489f25"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{department}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="101" height="20" uuid="9199374d-1a73-4972-a28a-ce7165cb232d"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Pay Days]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="101" y="40" width="179" height="20" uuid="caee43e8-3a6e-4650-b003-01b8061d3f15"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{payDays}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="280" y="40" width="130" height="20" uuid="1824f6b0-ac82-4256-be89-be8100f21be4"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Days Worked]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="40" width="145" height="20" uuid="1bc22d99-5ec2-41ea-8907-334ceb0d47d8"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{daysWorked}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="60" width="101" height="20" uuid="9e305cb1-95c2-4778-b178-d1150b0c0e1f"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Leaves]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="101" y="60" width="179" height="20" uuid="06ddfc82-6d98-4b86-a054-d56aea6b7550"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{leaves}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="280" y="60" width="130" height="20" uuid="00a4c483-6197-4972-9c0c-a82cdce48c8c"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Date]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="60" width="145" height="20" uuid="e9cc96d2-0232-4e15-9e74-be04cc11a2e5"/>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{date}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="0" y="80" width="555" height="90" uuid="46654143-375b-4a4b-915b-93ceee691c85"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="DatasetCombined" uuid="0a2bfa6e-13e3-4faa-806c-07d97ad8880f">
+						<datasetParameter name="totalEarnings">
+							<datasetParameterExpression><![CDATA[$P{totalEarnings}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="totalDeductions">
+							<datasetParameterExpression><![CDATA[$P{totalDeductions}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[$P{CombinedDataSource}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="140" uuid="7f9d943e-e0e2-47f9-af8c-b13de3f89df8">
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="140" height="30" uuid="29185686-26bd-4ce4-a3ca-eacc9bf75fb7"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Earnings]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_TH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="140" height="30" uuid="8030d50c-a292-4d74-8ef1-567a12fbc884"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Total Earnings]]></text>
+							</staticText>
+						</jr:columnFooter>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="140" height="30" uuid="d90658af-4760-44ff-a7cc-09c8448fa0f9"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{eName}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="140" uuid="ed12e97b-baed-4495-a27e-ddeff9329cb9">
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="140" height="30" uuid="9306ace1-bb95-406c-9c07-b9bc6f7b9c31"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Amount]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_TH" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="140" height="30" uuid="17cd77a8-55db-444b-b6bc-dac65a8be9d6"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$P{totalEarnings}+" "]]></textFieldExpression>
+							</textField>
+						</jr:columnFooter>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="140" height="30" uuid="d4e99161-e755-4c23-812e-81134c89bcad"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{eValue}+" "]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="130" uuid="efa3acd0-fae3-45e1-9644-dd7e772a7b4a">
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="130" height="30" uuid="8c398808-8ad1-47b5-bee3-7830f68dbdb9"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Deductions]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_TH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="130" height="30" uuid="fbbb4596-77ae-4ae7-b7af-4ccd31124bd9"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Total Deduction]]></text>
+							</staticText>
+						</jr:columnFooter>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="130" height="30" uuid="a83e3e99-193c-467c-adf8-aa182a2f8be6"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{dName}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="145" uuid="f725adb7-66e4-48e4-82e4-e83fcf8f800a">
+						<jr:columnHeader style="Table_CH" height="30">
+							<staticText>
+								<reportElement x="0" y="0" width="145" height="30" uuid="44986682-6c36-43e7-a0e8-028144fa6ec5"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[ Amount]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="Table_TH" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="145" height="30" uuid="34f94ce1-9480-42a7-bbd0-da8c0e907f3c"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$P{totalDeductions}+" "]]></textFieldExpression>
+							</textField>
+						</jr:columnFooter>
+						<jr:detailCell style="Table_TD" height="30">
+							<textField>
+								<reportElement x="0" y="0" width="145" height="30" uuid="f25386f0-b218-4354-b997-5efd4f7e54f1"/>
+								<textElement textAlignment="Right" verticalAlignment="Middle"/>
+								<textFieldExpression><![CDATA[$F{dValue}+" "]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+		<band height="80">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<staticText>
+				<reportElement x="280" y="0" width="130" height="30" uuid="36ca7697-76af-4342-b154-62a056a7be9b">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ Net Salary]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="0" width="145" height="30" uuid="14b840c0-dfcb-4a85-a90f-589b964ba8f3">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{netSalary}+" "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="280" height="30" uuid="be40a041-77f4-4fab-9256-db396b6b8a19">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[" Net Salary in Words( "+$P{netTotalInwords}+" ) "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="280" y="30" width="275" height="40" uuid="a5809ba5-a7c4-411d-b501-4ae5ae6fac85">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<paragraph lineSpacingSize="0.0"/>
+				</textElement>
+				<text><![CDATA[Authorised Signatory]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>
